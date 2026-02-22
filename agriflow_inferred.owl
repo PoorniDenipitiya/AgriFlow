@@ -1,0 +1,1284 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.agriflow.com/ontology/agriflow_inferred.owl/"
+     xml:base="http://www.agriflow.com/ontology/agriflow_inferred.owl/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:agriflow="http://www.agriflow.com/ontology/agriflow.owl/"
+     xmlns:agriflow1="http://www.agriflow.com/ontology/agriflow.owl#">
+    <owl:Ontology rdf:about="http://www.agriflow.com/ontology/agriflow_inferred.owl/">
+        <rdfs:comment>This is to about agricultural domain. It stores details about AgriculturalProduct, Location, Stakeholder, Logistics, Risk status.</rdfs:comment>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#growsProduct -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl#growsProduct">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Farmer"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#relatesToDistrict -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl#relatesToDistrict">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.agriflow.com/ontology/agriflow.owl/containsProduct"/>
+            <rdf:Description rdf:about="http://www.agriflow.com/ontology/agriflow.owl/grownIn"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#residesIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl#residesIn">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Farmer"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/compatibleWith -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/compatibleWith">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/ClimateZone"/>
+        <rdfs:comment>Defines where a crop should grow.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/containsProduct -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/containsProduct">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+        <rdfs:comment>What is inside the truck?</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/deliveredTo -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/deliveredTo">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Infrastructure"/>
+        <rdfs:comment>End point (Market/Shop).</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/grownIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/grownIn">
+        <owl:inverseOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/isGrowingLocationOf"/>
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+        <rdfs:comment>Where was it farmed?</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/harvestedInSeason -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/harvestedInSeason">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Season"/>
+        <rdfs:comment>Yala or Maha season?</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/hasClimateZone -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/hasClimateZone">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/ClimateZone"/>
+        <rdfs:comment>A district has only one zone.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/isGrowingLocationOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/isGrowingLocationOf">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/locatedIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/locatedIn">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Location"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Location"/>
+        <rdfs:comment>If Dambulla is in Matale, and Matale is in CP, Dambulla is in CP.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/originatesFrom -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/originatesFrom">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Infrastructure"/>
+        <rdfs:comment>Start point (Farm).</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/packedIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/packedIn">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Packaging"/>
+        <rdfs:comment>Links to GunnyBag/Crate.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/sellsAt -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/sellsAt">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Farmer"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/EconomicCenter"/>
+        <rdfs:comment>Connection to market.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/transportedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/transportedBy">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+        <rdfs:range rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vehicle"/>
+        <rdfs:comment>A shipment is in one specific vehicle.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/harvestDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/harvestDate">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:comment>To track freshness.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/isOrganic -->
+
+    <owl:DatatypeProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/isOrganic">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment>True/False.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/marketPriceLKR -->
+
+    <owl:DatatypeProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/marketPriceLKR">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:comment>Price per Kg.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/shelfLifeHours -->
+
+    <owl:DatatypeProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/shelfLifeHours">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Critical for spoilage logic.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/shipmentWeightKg -->
+
+    <owl:DatatypeProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/shipmentWeightKg">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:comment>Total weight.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/vehicleCapacityKg -->
+
+    <owl:DatatypeProperty rdf:about="http://www.agriflow.com/ontology/agriflow.owl/vehicleCapacityKg">
+        <rdfs:domain rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vehicle"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Max load.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Ambul -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Ambul">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Banana"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Anuradhapura -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Anuradhapura">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Badulla -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Badulla">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Banana -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Banana">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Fruit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Beetroot -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Beetroot">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/UpCountryVegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/BitterGourd -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/BitterGourd">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/LowCountryVegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Brinjal -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Brinjal">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/LowCountryVegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Cabbage -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Cabbage">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/UpCountryVegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Carrot -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Carrot">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/UpCountryVegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/CentralProvince -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/CentralProvince">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Province"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/ClimateZone -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/ClimateZone">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Location"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Colombo -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Colombo">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/ConventionalFarm -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/ConventionalFarm">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Farm"/>
+        <owl:disjointWith rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/OrganicFarm"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/DamagedShipment -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/DamagedShipment">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/containsProduct"/>
+                        <owl:someValuesFrom rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/LeafyGreen"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/packedIn"/>
+                        <owl:someValuesFrom rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/GunnyBag"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Dambulla_DEC -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Dambulla_DEC">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/EconomicCenter"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/District -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/District">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Location"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/hasClimateZone"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/ClimateZone"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/DryZone -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/DryZone">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/ClimateZone"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/EconomicCenter -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/EconomicCenter">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Infrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/ExportQuality -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/ExportQuality">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/compatibleWith"/>
+                        <owl:hasValue rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/WetZone_Area"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/isOrganic"/>
+                        <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Farm -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Farm">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Infrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Farmer -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Farmer">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Stakeholder"/>
+        <owl:disjointWith rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Rice"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Fruit -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Fruit">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Gotukola -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Gotukola">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/LeafyGreen"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/GreenChili -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/GreenChili">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/LowCountryVegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/GunnyBag -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/GunnyBag">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Packaging"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Hambantota -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Hambantota">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/HighRiskShipment -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/HighRiskShipment">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/containsProduct"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/shelfLifeHours"/>
+                                        <owl:someValuesFrom>
+                                            <rdfs:Datatype>
+                                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                                <owl:withRestrictions rdf:parseType="Collection">
+                                                    <rdf:Description>
+                                                        <xsd:maxExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</xsd:maxExclusive>
+                                                    </rdf:Description>
+                                                </owl:withRestrictions>
+                                            </rdfs:Datatype>
+                                        </owl:someValuesFrom>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/transportedBy"/>
+                        <owl:someValuesFrom rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/OpenLorry"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Infrastructure -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Infrastructure"/>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/IntermediateZone -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/IntermediateZone">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/ClimateZone"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Kankun -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Kankun">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/LeafyGreen"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/KeeriSamba -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/KeeriSamba">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Rice"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Kolikuttu -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Kolikuttu">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Banana"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/LeafyGreen -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/LeafyGreen">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vegetable"/>
+        <owl:disjointWith rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Rice"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Leeks -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Leeks">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/UpCountryVegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/LocalMarket -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/LocalMarket">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/RetailOutlet"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Location -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Location"/>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Logistics -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/LowCountryVegetable -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/LowCountryVegetable">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/MahaSeason -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/MahaSeason">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Season"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Mango -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Mango">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Fruit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Meegoda_DEC -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Meegoda_DEC">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/EconomicCenter"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Middleman -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Middleman">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Stakeholder"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Mukunuwenna -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Mukunuwenna">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/LeafyGreen"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Nadu -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Nadu">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Rice"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Narahenpita_DEC -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Narahenpita_DEC">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/EconomicCenter"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/NorthCentralProvince -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/NorthCentralProvince">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Province"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/NuwaraEliya -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/NuwaraEliya">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Okra -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Okra">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/LowCountryVegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/OpenLorry -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/OpenLorry">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vehicle"/>
+        <owl:disjointWith rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/RefrigeratedTruck"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/OrganicFarm -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/OrganicFarm">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Farm"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Packaging -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Packaging">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Papaya -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Papaya">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Fruit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/PlasticCrate -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/PlasticCrate">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Packaging"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Polonnaruwa -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Polonnaruwa">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Polysack -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Polysack">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Packaging"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Potato -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Potato">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/UpCountryVegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Province -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Province">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Location"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Pumpkin -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Pumpkin">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/LowCountryVegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/RedRaw -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/RedRaw">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Rice"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/RefrigeratedTruck -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/RefrigeratedTruck">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vehicle"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/RetailOutlet -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/RetailOutlet">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Infrastructure"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Rice -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Rice">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/SafeShipment -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/SafeShipment">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/transportedBy"/>
+                        <owl:someValuesFrom rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/RefrigeratedTruck"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Season -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Season"/>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Shipment -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Shipment">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/transportedBy"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vehicle"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/SmallTruck -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/SmallTruck">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vehicle"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/SnakeGourd -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/SnakeGourd">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/LowCountryVegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/SouthernProvince -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/SouthernProvince">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Province"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Stakeholder -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Stakeholder"/>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Supermarket -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Supermarket">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/RetailOutlet"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Suwandel -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Suwandel">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Rice"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Tambuttegama_DEC -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Tambuttegama_DEC">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/EconomicCenter"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Train -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Train">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vehicle"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/UpCountryVegetable -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/UpCountryVegetable">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vegetable"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/UvaProvince -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/UvaProvince">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Province"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Vegetable -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Vegetable">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Vehicle -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Vehicle">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/WesternProvince -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/WesternProvince">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Province"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/WetZone -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/WetZone">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/ClimateZone"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/WholesaleBuyer -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/WholesaleBuyer">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Stakeholder"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Woodapple -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Woodapple">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Fruit"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/YalaSeason -->
+
+    <owl:Class rdf:about="http://www.agriflow.com/ontology/agriflow.owl/YalaSeason">
+        <rdfs:subClassOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Season"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#Anuradhapura_District -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#Anuradhapura_District">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Location"/>
+        <agriflow:hasClimateZone rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#DryZone_Area"/>
+        <agriflow:isGrowingLocationOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#KeeriSamba_Batch_Z"/>
+        <agriflow:isGrowingLocationOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#Leeks_Batch_X"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#Crate_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#Crate_001">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Packaging"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/PlasticCrate"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#Dambulla_DEC_Main -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#Dambulla_DEC_Main">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Dambulla_DEC"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/EconomicCenter"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Infrastructure"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#DryZone_Area -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#DryZone_Area">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/ClimateZone"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/DryZone"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Location"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#Farmer_Kamal -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#Farmer_Kamal">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Farmer"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Stakeholder"/>
+        <agriflow1:growsProduct rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Gotukola_Batch_A"/>
+        <agriflow1:residesIn rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#Anuradhapura_District"/>
+        <agriflow:sellsAt rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#Dambulla_DEC_Main"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#Farmer_Nimal -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#Farmer_Nimal">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Farmer"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Stakeholder"/>
+        <agriflow1:growsProduct rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Carrot_Batch_B"/>
+        <agriflow1:residesIn rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#NuwaraEliya_District"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#Farmer_Saman -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#Farmer_Saman">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Farmer"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Stakeholder"/>
+        <agriflow1:growsProduct rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#Leeks_Batch_X"/>
+        <agriflow1:residesIn rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#Anuradhapura_District"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#KeeriSamba_Batch_Z -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#KeeriSamba_Batch_Z">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/KeeriSamba"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Rice"/>
+        <agriflow:grownIn rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#Anuradhapura_District"/>
+        <agriflow:marketPriceLKR rdf:datatype="http://www.w3.org/2001/XMLSchema#float">280.0</agriflow:marketPriceLKR>
+        <agriflow:shelfLifeHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8000</agriflow:shelfLifeHours>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#Leeks_Batch_X -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#Leeks_Batch_X">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Leeks"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/UpCountryVegetable"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vegetable"/>
+        <agriflow:compatibleWith rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/WetZone_Area"/>
+        <agriflow:grownIn rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#Anuradhapura_District"/>
+        <agriflow:shelfLifeHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">72</agriflow:shelfLifeHours>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#NuwaraEliya_District -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#NuwaraEliya_District">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/District"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Location"/>
+        <agriflow:hasClimateZone rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/WetZone_Area"/>
+        <agriflow:isGrowingLocationOf rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Carrot_Batch_B"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#Shipment_004 -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#Shipment_004">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+        <agriflow1:relatesToDistrict rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#Anuradhapura_District"/>
+        <agriflow:containsProduct rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#Leeks_Batch_X"/>
+        <agriflow:packedIn rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#Crate_001"/>
+        <agriflow:transportedBy rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#SmallTruck_WP_456"/>
+        <agriflow:shipmentWeightKg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">800.0</agriflow:shipmentWeightKg>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#Shipment_005 -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#Shipment_005">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/SafeShipment"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+        <agriflow1:relatesToDistrict rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#NuwaraEliya_District"/>
+        <agriflow:containsProduct rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Carrot_Batch_B"/>
+        <agriflow:packedIn rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#Crate_001"/>
+        <agriflow:transportedBy rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Cooler_CP_999"/>
+        <agriflow:shipmentWeightKg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">450.0</agriflow:shipmentWeightKg>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl#SmallTruck_WP_456 -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl#SmallTruck_WP_456">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/SmallTruck"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vehicle"/>
+        <agriflow:vehicleCapacityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">500</agriflow:vehicleCapacityKg>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Carrot_Batch_B -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Carrot_Batch_B">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Carrot"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/ExportQuality"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/UpCountryVegetable"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vegetable"/>
+        <agriflow:compatibleWith rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/WetZone_Area"/>
+        <agriflow:grownIn rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#NuwaraEliya_District"/>
+        <agriflow:isOrganic rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</agriflow:isOrganic>
+        <agriflow:marketPriceLKR rdf:datatype="http://www.w3.org/2001/XMLSchema#float">450.0</agriflow:marketPriceLKR>
+        <agriflow:shelfLifeHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</agriflow:shelfLifeHours>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Cooler_CP_999 -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Cooler_CP_999">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/RefrigeratedTruck"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vehicle"/>
+        <agriflow:vehicleCapacityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</agriflow:vehicleCapacityKg>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Gotukola_Batch_A -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Gotukola_Batch_A">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/AgriculturalProduct"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Gotukola"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/LeafyGreen"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vegetable"/>
+        <agriflow:shelfLifeHours rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</agriflow:shelfLifeHours>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Lorry_WP_123 -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Lorry_WP_123">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/OpenLorry"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Vehicle"/>
+        <agriflow:vehicleCapacityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1000</agriflow:vehicleCapacityKg>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Sack_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Sack_001">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/GunnyBag"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Packaging"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Shipment_001 -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Shipment_001">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/DamagedShipment"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+        <agriflow:containsProduct rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Gotukola_Batch_A"/>
+        <agriflow:packedIn rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Sack_001"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Shipment_002 -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Shipment_002">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/HighRiskShipment"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+        <agriflow1:relatesToDistrict rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#NuwaraEliya_District"/>
+        <agriflow:containsProduct rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Carrot_Batch_B"/>
+        <agriflow:transportedBy rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Lorry_WP_123"/>
+        <agriflow:shipmentWeightKg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">1500.0</agriflow:shipmentWeightKg>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/Shipment_003 -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl/Shipment_003">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Logistics"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Shipment"/>
+        <agriflow1:relatesToDistrict rdf:resource="http://www.agriflow.com/ontology/agriflow.owl#NuwaraEliya_District"/>
+        <agriflow:containsProduct rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Carrot_Batch_B"/>
+        <agriflow:shipmentWeightKg rdf:datatype="http://www.w3.org/2001/XMLSchema#float">500.0</agriflow:shipmentWeightKg>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.agriflow.com/ontology/agriflow.owl/WetZone_Area -->
+
+    <owl:NamedIndividual rdf:about="http://www.agriflow.com/ontology/agriflow.owl/WetZone_Area">
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/ClimateZone"/>
+        <rdf:type rdf:resource="http://www.agriflow.com/ontology/agriflow.owl/Location"/>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
